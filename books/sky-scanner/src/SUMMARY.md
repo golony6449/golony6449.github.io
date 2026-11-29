@@ -30,7 +30,7 @@
 - [15장 서버로 이사: GPU 없는 상자와 67W 어댑터](15-linux-server.md)
 - [16장 차 안의 수신기: 40 Mbps를 320 KB/s로 줄이고 스풀로 잇다](16-remote-receiver.md)
 - [17장 사설 도메인과 Nginx: URL PATH의 함정에서 sky-scanner.golony.dev까지](17-private-domain-nginx.md)
-- [18장 어디로 갈까: 해발 0m 여섯 곳과 "관제소 코앞"의 착각](18-field-site.md)
+- [18장 어디로 갈까: 해발 0m 일곱 곳과 "관제소 코앞"의 착각](18-field-site.md)
 
 ---
 

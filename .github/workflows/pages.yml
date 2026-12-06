@@ -39,6 +39,7 @@ jobs:
           mdbook build books/ets-autonomous-driving
           mdbook build books/esp32
           mdbook build books/thermostat
+          mdbook build books/balancing-robot
 
       - name: Assemble site
         run: |
@@ -51,6 +52,7 @@ jobs:
           cp -r books/ets-autonomous-driving/book _site/ets-autonomous-driving
           cp -r books/esp32/book _site/esp32
           cp -r books/thermostat/book _site/thermostat
+          cp -r books/balancing-robot/book _site/balancing-robot
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

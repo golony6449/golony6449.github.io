@@ -1,0 +1,17 @@
+[book]
+title = "웹 개발자의 밸런싱 로봇 개발기"
+description = "M5Stack Bala2 Fire를 받아 펌웨어를 처음부터 직접 만드는 웹 개발자의 기록. 센서와 필터, 실시간 태스크, Wi-Fi 스트리밍까지 AI 팀과 함께 쌓아 간다."
+authors = ["Park SeongHeum"]
+language = "ko"
+src = "src"
+
+[output.html]
+site-url = "https://golony6449.github.io/balancing-robot/"
+git-repository-url = "https://github.com/golony6449/golony6449.github.io"
+edit-url-template = "https://github.com/golony6449/golony6449.github.io/edit/main/books/balancing-robot/src/{path}"
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-js = ["mermaid-init.js"]
+
+[output.html.search]
+enable = true

@@ -1,0 +1,451 @@
+/* 일본어 회화 학습 교재 스타일 (study-helper.js와 짝) */
+:root {
+  --st-accent: #9a3412;
+  --st-accent-soft: #fff1e6;
+  --st-me: #eef6ff;
+  --st-me-line: #93c5fd;
+  --st-other: #faf7f2;
+  --st-other-line: #e7dccb;
+  --st-ok: #15803d;
+  --st-ok-bg: #e8f7ee;
+  --st-ng: #b91c1c;
+  --st-ng-bg: #fdecec;
+  --st-mask: #d6d3cd;
+}
+.navy, .coal, .ayu {
+  --st-accent: #fdba74;
+  --st-accent-soft: #3a2a1e;
+  --st-me: #1c2a3d;
+  --st-me-line: #3b6ea8;
+  --st-other: #24272d;
+  --st-other-line: #3a3f47;
+  --st-ok: #4ade80;
+  --st-ok-bg: #16301f;
+  --st-ng: #f87171;
+  --st-ng-bg: #3a1d1d;
+  --st-mask: #4b5058;
+}
+
+/* 후리가나 */
+main ruby rt {
+  font-size: 0.55em;
+  color: var(--st-accent);
+  user-select: none;
+}
+.st-furi-off main ruby:not(.is-peek) rt {
+  visibility: hidden;
+}
+
+/* 학습 블록(롤플레이·예문·드릴) */
+.st-block {
+  margin: 1.2em 0 1.6em;
+  padding: 0.8em 0.9em;
+  border: 1px solid var(--st-other-line);
+  border-radius: 0.6em;
+}
+.st-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em;
+  margin-bottom: 0.6em;
+}
+.st-block-label {
+  font-weight: 700;
+  color: var(--st-accent);
+  margin-right: auto;
+}
+.st-unit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+  padding: 0.5em 0.6em;
+  margin: 0.4em 0;
+  border-left: 4px solid var(--st-other-line);
+  background: var(--st-other);
+  border-radius: 0.35em;
+  transition: box-shadow 0.15s ease;
+}
+.st-unit.is-me {
+  border-left-color: var(--st-me-line);
+  background: var(--st-me);
+}
+.st-who {
+  flex: 0 0 5.2em;
+  font-size: 0.82em;
+  font-weight: 700;
+  color: var(--fg);
+  opacity: 0.75;
+  padding-top: 0.35em;
+  word-break: keep-all;
+}
+.st-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.st-unit .jp {
+  font-size: 1.12em;
+  line-height: 2.1;
+}
+.st-unit .ko {
+  font-size: 0.92em;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+.st-note {
+  font-size: 0.9em;
+  margin: 0.3em 0;
+  opacity: 0.85;
+}
+.st-unit.is-speaking,
+td.is-speaking,
+span.say.is-speaking,
+.quiz-listen.is-speaking,
+.quiz-answer-jp.is-speaking {
+  box-shadow: 0 0 0 2px var(--st-accent);
+}
+.st-unit.is-shadowing {
+  box-shadow: 0 0 0 2px var(--st-me-line);
+}
+.st-unit.is-shadowing::after {
+  content: "따라 말하기";
+  font-size: 0.72em;
+  color: var(--st-me-line);
+  align-self: center;
+  white-space: nowrap;
+}
+
+/* 드릴: 한국어 단서를 위에, 일본어 정답을 아래에 */
+.drill .st-body {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.drill .st-unit .ko {
+  font-size: 1em;
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* 가리기 */
+.st-mask-jp .st-mask.jp:not(.is-revealed),
+.st-mask-ko .st-mask.ko:not(.is-revealed),
+.jp.drill-hidden {
+  color: transparent !important;
+  background: var(--st-mask);
+  border-radius: 0.3em;
+  cursor: pointer;
+  user-select: none;
+}
+.st-mask-jp .st-mask.jp:not(.is-revealed) *,
+.st-mask-ko .st-mask.ko:not(.is-revealed) *,
+.jp.drill-hidden * {
+  color: transparent !important;
+  visibility: visible;
+}
+.st-mask-jp .st-mask.jp:not(.is-revealed) rt,
+.jp.drill-hidden rt {
+  visibility: hidden !important;
+}
+.st-mask.is-revealed {
+  cursor: pointer;
+}
+
+/* 버튼 */
+.st-tts {
+  flex: 0 0 auto;
+  border: 1px solid var(--st-other-line);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 999px;
+  width: 2em;
+  height: 2em;
+  font-size: 0.95em;
+  line-height: 1;
+  cursor: pointer;
+  margin-left: 0.3em;
+  vertical-align: middle;
+}
+.st-tts:hover:not(:disabled) {
+  border-color: var(--st-accent);
+}
+.st-tts:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.st-btn {
+  border: 1px solid var(--st-accent);
+  background: var(--st-accent-soft);
+  color: var(--fg);
+  border-radius: 0.4em;
+  padding: 0.25em 0.65em;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+.st-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.st-btn-quiet {
+  border-color: var(--st-other-line);
+  background: transparent;
+}
+
+/* 표 */
+.st-table-wrap {
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.st-table-wrap table {
+  margin: 0;
+}
+td span.jp {
+  font-size: 1.05em;
+  line-height: 2;
+}
+
+/* 본문 속 듣기 */
+span.say {
+  font-size: 1.05em;
+}
+span.say + .st-tts {
+  width: 1.6em;
+  height: 1.6em;
+  font-size: 0.8em;
+}
+
+/* 퀴즈 */
+.st-quiz {
+  margin: 1.2em 0;
+  padding: 0.9em 1em;
+  border: 1px dashed var(--st-accent);
+  border-radius: 0.6em;
+}
+.quiz-q {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+  font-weight: 600;
+  line-height: 2;
+}
+.quiz-num {
+  flex: 0 0 auto;
+  background: var(--st-accent);
+  color: var(--bg);
+  border-radius: 0.3em;
+  padding: 0 0.45em;
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+.quiz-listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.5em 0;
+  padding: 0.3em;
+  border-radius: 0.4em;
+}
+.quiz-listen-text {
+  font-size: 1.08em;
+  line-height: 2;
+}
+.quiz-options {
+  display: grid;
+  gap: 0.4em;
+  margin: 0.6em 0;
+}
+.quiz-opt {
+  text-align: left;
+  border: 1px solid var(--st-other-line);
+  background: var(--st-other);
+  color: var(--fg);
+  border-radius: 0.4em;
+  padding: 0.45em 0.7em;
+  font-size: 1em;
+  line-height: 1.9;
+  cursor: pointer;
+}
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--st-accent);
+}
+.quiz-opt:disabled {
+  cursor: default;
+}
+.quiz-opt.is-correct {
+  border-color: var(--st-ok);
+  background: var(--st-ok-bg);
+}
+.quiz-opt.is-wrong {
+  border-color: var(--st-ng);
+  background: var(--st-ng-bg);
+}
+.quiz-result {
+  font-weight: 700;
+  min-height: 1.2em;
+}
+.quiz-result.ok {
+  color: var(--st-ok);
+}
+.quiz-result.ng {
+  color: var(--st-ng);
+}
+.quiz-explain {
+  margin-top: 0.5em;
+  padding: 0.6em 0.8em;
+  background: var(--st-accent-soft);
+  border-radius: 0.4em;
+  font-size: 0.93em;
+  line-height: 1.9;
+}
+.quiz-answer-jp {
+  font-size: 1.1em;
+  margin-bottom: 0.3em;
+  border-radius: 0.3em;
+}
+.quiz-built,
+.quiz-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  min-height: 2.8em;
+  padding: 0.4em;
+  margin: 0.5em 0;
+  border-radius: 0.4em;
+}
+.quiz-built {
+  border: 2px solid var(--st-other-line);
+  background: var(--st-other);
+}
+.quiz-built:empty::before {
+  content: attr(data-empty);
+  opacity: 0.55;
+  font-size: 0.88em;
+  align-self: center;
+}
+.quiz-chip {
+  border: 1px solid var(--st-accent);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 0.4em;
+  padding: 0.2em 0.6em;
+  font-size: 1.05em;
+  line-height: 2;
+  cursor: pointer;
+}
+.quiz-actions {
+  display: flex;
+  gap: 0.5em;
+}
+.quiz-score-line {
+  margin: 0.4em 0 1.4em;
+  font-weight: 700;
+  color: var(--st-accent);
+}
+
+/* 학습 도구 도크 */
+.st-dock {
+  position: fixed;
+  right: 1em;
+  bottom: 1em;
+  z-index: 50;
+  max-width: calc(100vw - 2em);
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--st-accent);
+  border-radius: 0.7em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  font-size: 0.85em;
+}
+.st-dock-toggle {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--st-accent-soft);
+  color: var(--fg);
+  font-weight: 700;
+  padding: 0.35em 0.8em;
+  border-radius: 0.7em 0.7em 0 0;
+  cursor: pointer;
+  text-align: left;
+}
+.st-dock-toggle::after {
+  content: " \25BE";
+}
+.st-dock.is-collapsed .st-dock-toggle {
+  border-radius: 0.7em;
+}
+.st-dock.is-collapsed .st-dock-toggle::after {
+  content: " \25B4";
+}
+.st-dock.is-collapsed .st-dock-panel {
+  display: none;
+}
+.st-dock-panel {
+  padding: 0.5em 0.7em 0.6em;
+}
+.st-dock-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin: 0.25em 0;
+}
+.st-dock-label {
+  width: 4.6em;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.st-dock-row button {
+  border: 1px solid var(--st-other-line);
+  background: transparent;
+  color: var(--fg);
+  border-radius: 0.35em;
+  padding: 0.15em 0.5em;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+.st-dock-row button.is-active {
+  border-color: var(--st-accent);
+  background: var(--st-accent-soft);
+  font-weight: 700;
+}
+.st-dock-score {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--st-accent);
+}
+.st-dock-warn {
+  margin-top: 0.3em;
+  color: var(--st-ng);
+  font-size: 0.78em;
+}
+
+/* 문형 박스 */
+.pattern {
+  margin: 1em 0;
+  padding: 0.7em 1em;
+  border-left: 5px solid var(--st-accent);
+  background: var(--st-accent-soft);
+  border-radius: 0.35em;
+}
+
+@media (max-width: 600px) {
+  .st-unit {
+    flex-wrap: wrap;
+  }
+  .st-who {
+    flex: 1 1 100%;
+    padding-top: 0;
+  }
+  .st-unit .st-body {
+    flex: 1 1 0;
+  }
+}
+
+@media print {
+  .st-dock,
+  .st-tts,
+  .st-btn {
+    display: none !important;
+  }
+}

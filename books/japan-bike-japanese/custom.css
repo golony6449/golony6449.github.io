@@ -228,6 +228,38 @@ ruby rt {
   margin: 0.45rem 0;
 }
 
+/* 장별 핵심 단어 모음 (5열 표: 좁은 화면에서는 가로 스크롤) */
+.jp-vocab {
+  margin: 1rem 0 1.6rem;
+}
+
+.content .jp-vocab table {
+  min-width: 64rem;
+  font-size: 0.9em;
+}
+
+.content .jp-vocab td:nth-child(1),
+.content .jp-vocab td:nth-child(4) {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+}
+
+.content .jp-vocab td:nth-child(1) {
+  font-weight: 700;
+  font-size: 1.06em;
+}
+
+.content .jp-vocab th:nth-child(1) { width: 11%; }
+.content .jp-vocab th:nth-child(2) { width: 12%; }
+.content .jp-vocab th:nth-child(3) { width: 24%; }
+.content .jp-vocab th:nth-child(4) { width: 22%; }
+.content .jp-vocab th:nth-child(5) { width: 31%; }
+
+@media (max-width: 700px) {
+  .content .jp-vocab table {
+    min-width: 74rem;
+  }
+}
+
 /* 인쇄 최적화 */
 @media print {
   .jp-tts-toolbar,

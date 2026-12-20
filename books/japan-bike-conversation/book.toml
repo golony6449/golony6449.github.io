@@ -1,0 +1,18 @@
+[book]
+title = "바이크로 떠나는 일본어 회화: 1주일 투어로 배우는 말하기·듣기"
+description = "CB400 SF E-Clutch를 빌려 이즈반도와 후지산을 달리는 1주일 투어를 소재로, 핵심 문형을 원리·구조·치환 드릴·롤플레이 순서로 익히는 한국인 초급~중초급 학습자용 일본어 회화 교재. 후리가나 토글, 가리기 암기 모드, TTS 섀도잉, 장별 퀴즈를 담았다."
+authors = ["Park SeongHeum"]
+language = "ko"
+src = "src"
+
+[output.html]
+site-url = "https://golony6449.github.io/japan-bike-conversation/"
+git-repository-url = "https://github.com/golony6449/golony6449.github.io"
+edit-url-template = "https://github.com/golony6449/golony6449.github.io/edit/main/books/japan-bike-conversation/src/{path}"
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["custom.css"]
+additional-js = ["mermaid-init.js", "study-helper.js"]
+
+[output.html.search]
+enable = true

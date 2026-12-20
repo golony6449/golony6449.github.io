@@ -41,6 +41,7 @@ jobs:
           mdbook build books/thermostat
           mdbook build books/balancing-robot
           mdbook build books/japan-bike-japanese
+          mdbook build books/japan-bike-conversation
 
       - name: Assemble site
         run: |
@@ -55,6 +56,7 @@ jobs:
           cp -r books/thermostat/book _site/thermostat
           cp -r books/balancing-robot/book _site/balancing-robot
           cp -r books/japan-bike-japanese/book _site/japan-bike-japanese
+          cp -r books/japan-bike-conversation/book _site/japan-bike-conversation
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

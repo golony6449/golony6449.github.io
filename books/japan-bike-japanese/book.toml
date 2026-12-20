@@ -1,0 +1,18 @@
+[book]
+title = "바이크로 달리는 일본 1주일: 실전 여행 일본어"
+description = "CB400 SF E-Clutch를 빌려 도쿄·이즈반도·후지산·가와구치코를 달리는 5박 6일 솔로 바이크 투어 실전 일본어 회화, 교통법규·경찰 검문, 라이더 교류, 게스트하우스 대화, 현지 포인팅 카드."
+authors = ["Park SeongHeum"]
+language = "ko"
+src = "src"
+
+[output.html]
+site-url = "https://golony6449.github.io/japan-bike-japanese/"
+git-repository-url = "https://github.com/golony6449/golony6449.github.io"
+edit-url-template = "https://github.com/golony6449/golony6449.github.io/edit/main/books/japan-bike-japanese/src/{path}"
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["custom.css"]
+additional-js = ["mermaid-init.js", "jp-helper.js"]
+
+[output.html.search]
+enable = true

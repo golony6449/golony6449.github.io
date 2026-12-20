@@ -11,6 +11,7 @@
 - [웹 개발자의 ESP32 도전기](https://golony6449.github.io/esp32/) — 원본: `books/esp32/`
 - [보일러는 없었다: 웹 개발자의 SmartThings 온도조절기 제작기](https://golony6449.github.io/thermostat/) — 원본: `books/thermostat/`(공개 레포 `thermostat-esp32`의 `docs/journal/` 집필 노트를 책으로 가공)
 - [웹 개발자의 밸런싱 로봇 개발기](https://golony6449.github.io/balancing-robot/) — 원본: `books/balancing-robot/`(공개 레포 `balancing-robot-v1`의 `docs/journal/` 집필 노트를 책으로 가공)
+- [바이크로 달리는 일본 1주일: 실전 여행 일본어](https://golony6449.github.io/japan-bike-japanese/) — 원본: `books/japan-bike-japanese/`
 
 ## 저장소 구조
 
@@ -24,6 +25,7 @@ books/ets-autonomous-driving/ 유로트럭 자율주행 집필 노트 원문(같
 books/esp32/                ESP32 도전기(같은 구조)
 books/thermostat/           SmartThings 온도조절기 제작기(같은 구조, Mermaid 사용)
 books/balancing-robot/      밸런싱 로봇 개발기(같은 구조, Mermaid 사용)
+books/japan-bike-japanese/  바이크 투어 실전 일본어(같은 구조, Mermaid·발음 듣기 스크립트 사용)
 _posts/                     블로그 포스트 마크다운 아카이브
 .github/workflows/pages.yml GitHub Pages 배포 워크플로
 .ds-tmp/                    작업용 임시 폴더(커밋하지 않음)

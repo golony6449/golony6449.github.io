@@ -26,6 +26,8 @@
 | **DTC** | **D**iagnostic **T**rouble **C**ode | ECU가 고장을 감지해 저장하는 표준 고장코드 (예: `C1260` 조향각 센서 이상) | ISO 14229 |
 | **NRC** | **N**egative **R**esponse **C**ode | UDS 에러 응답(`7F <SID> <원인코드>`, HTTP 4xx/5xx에 해당) | ISO 14229 |
 | **RTM** | **R**equirements **T**raceability **M**atrix | 요구사항(REQ) ↔ 설계(SPEC) ↔ 코드(CODE) ↔ 테스트(TC)를 100% 연결한 검증 증빙표 | ASPICE |
+| **SIL** | **S**oftware-**i**n-the-**L**oop | 차체(Plant)와 ECU 모두 소프트웨어로 PC 안에서만 폐루프 검증하는 단계 | V-Model |
+| **HIL** | **H**ardware-**i**n-the-**L**oop | 주변(Plant·도로·날씨)은 PC 시뮬레이터로 두고, 검증 대상 실제 하드웨어(ECU/ESP32)만 꽂아 실시간 검증하는 단계 | V-Model |
 
 ---
 
@@ -58,6 +60,7 @@
 | HTTP 4xx / 5xx 상태 코드 | **UDS NRC** (`0x33` 잠금, `0x36` 횟수 초과, `0x7F` 세션 미지원) | `src/ecu_emulator/diagnostics/ota.py` |
 | L7 리버스 프록시 / 게이트웨이 | **DoIP Gateway** (TCP `13400` ↔ CAN UDS 라우팅) | `src/ecu_emulator/diagnostics/doip.py` |
 | 감사 증빙용 커버리지 매트릭스 | **RTM** (`REQ ↔ SPEC ↔ CODE ↔ TC`) | `scripts/generate_rtm.py` |
+| 주변 Mock + 타겟 1개만 진짜 컴포넌트 테스트 | **HIL** (PC Plant Mock + 실제 ESP32/ECU 1대) | `SCRUM-480` ~ `SCRUM-482` |
 
 ---
 

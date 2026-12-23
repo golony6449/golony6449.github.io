@@ -54,3 +54,21 @@
 | `SCRUM-477` | 웹 내장 UDS/DoIP 정비기 & 원클릭 가상 OTA 시뮬레이터 | `0x10 0x02 → 0x27 → 0x34/36/37 → 0x11` 상태 머신과 순서 위반 NRC(`0x7F`/`0x33`/`0x36`/`0x72`) 체험 |
 | `SCRUM-478` | 실제 Windows Android Studio AAOS 에뮬레이터 설치 & VHAL 실연동 | 실제 AAOS 화면과 가상 차체 간 양방향 공조·주행 연동 데모 |
 | `SCRUM-479` | **사용자 실습 (`담당: 사용자(배움)`)** | `bridge.py` Coalescing/타임아웃·`ota.py` 잠금 체크를 고의로 깨뜨려 보며 화면과 테스트 변화 직접 확인 |
+
+---
+
+## 5. 다음 단계 예고: ESP32-S3(Waveshare 4.3B) 실물 HIL과 "배관은 AI, 핵심은 직접"
+
+웹 시각화 다음 단계로 책상 위에 연결해 둔 **Waveshare ESP32-S3-Touch-LCD-4.3B** (800×480 정전식 터치, 8 MB PSRAM, 16 MB Flash, 내장 CAN/TWAI)를 PC `ecu-emulator`에 `slcan`(USB-Serial)으로 묶는 **실물 HIL(Hardware-in-the-Loop) 3단계 계획**(`plan-ecu-emulator-esp32`)도 수립했다.
+
+> "근데 hil은 뭐야?" … "웹으로 보면 컴포넌트 테스트 같은 거구나." (2026-12-23)
+
+정확히 그 통찰대로다. **주변 환경(차체·도로·날씨)은 PC Mock 시뮬레이터로 두고, 검증 대상인 실제 하드웨어(ESP32-S3 MCU 1대)만 케이블로 꽂아 실시간 검증하는 하드웨어판 컴포넌트 테스트**가 HIL이다.
+
+이번에는 지루한 하드웨어 배관(RGB LCD 드라이버, PSRAM 프레임버퍼, LVGL 화면, 시리얼 통신 틀)은 AI가 먼저 깔아 두고, 진짜 임베디드·전장 핵심 20~30줄만 `TODO`로 비워 두어 직접 채우며 배우는 반자동 방식으로 진행한다.
+
+| 일감 | 계획 내용 | AI 몫 (배관) | 사용자가 직접 배울 핵심 |
+|---|---|---|---|
+| `SCRUM-480` | 4.3인치 실물 계기판(Cluster) & 공조(HVAC) 터치 패널 | LCD/LVGL UI, USB-Serial, FreeRTOS 큐 틀 | UART 바이트 스트림(`slcan`) 프레이밍 파싱, UI·통신 태스크 분리, 실물 터치 폐루프 동기화 |
+| `SCRUM-481` | **FreeRTOS 실물 ECU 노드 분리 (진짜 HIL)** | PC HIL 브리지, CAN 송수신, 4.3인치 그래프 화면 (`TODO` 자리 비워 둠) | FreeRTOS 고정 주기(`vTaskDelayUntil`) 제어 태스크, `DATC` PID·`MDPS` Fail-Safe 판정, 500 ms 통신 두절 방어 로직 직접 구현 |
+| `SCRUM-482` | 손바닥만 한 실물 UDS 진단 스캐너 & 고장 주입기 | 4.3인치 터치 스캐너 UI, 고장 주입 버튼 틀 | MCU 고정 버퍼 기반 ISO-TP(`FF→FC→CF`) 상태 머신, `0x19` DTC 바이트 파싱·`0x27` Seed-Key, 실물 고장 주입 검증 |

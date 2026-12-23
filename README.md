@@ -13,6 +13,7 @@
 - [웹 개발자의 밸런싱 로봇 개발기](https://golony6449.github.io/balancing-robot/) — 원본: `books/balancing-robot/`(공개 레포 `balancing-robot-v1`의 `docs/journal/` 집필 노트를 책으로 가공)
 - [바이크로 달리는 일본 1주일: 실전 여행 일본어](https://golony6449.github.io/japan-bike-japanese/) — 원본: `books/japan-bike-japanese/`
 - [바이크로 떠나는 일본어 회화: 1주일 투어로 배우는 말하기·듣기](https://golony6449.github.io/japan-bike-conversation/) — 원본: `books/japan-bike-conversation/`
+- [웹 개발자의 가상 자동차(SDV) 제작기](https://golony6449.github.io/ecu-emulator/) — 원본: `books/ecu-emulator/`(비공개 레포 `ecu-emulator`의 `docs/writing-notes/`·`docs/glossary.md`를 책으로 가공)
 
 ## 저장소 구조
 
@@ -28,6 +29,7 @@ books/thermostat/           SmartThings 온도조절기 제작기(같은 구조,
 books/balancing-robot/      밸런싱 로봇 개발기(같은 구조, Mermaid 사용)
 books/japan-bike-japanese/  바이크 투어 실전 일본어(같은 구조, Mermaid·발음 듣기 스크립트 사용)
 books/japan-bike-conversation/ 바이크 투어 일본어 회화 교재(같은 구조, Mermaid·학습 도우미 study-helper.js 사용)
+books/ecu-emulator/         가상 자동차(SDV) 제작기(같은 구조, Mermaid 사용)
 _posts/                     블로그 포스트 마크다운 아카이브
 .github/workflows/pages.yml GitHub Pages 배포 워크플로
 .ds-tmp/                    작업용 임시 폴더(커밋하지 않음)

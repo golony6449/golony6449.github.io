@@ -1,0 +1,17 @@
+[book]
+title = "웹 개발자의 가상 자동차(SDV) 제작기"
+description = "실차 개조 없이 PC 한 대로 2019 쏘렌토 UM 실측 CAN부터 CAN-FD·AAOS VHAL·SOME/IP·C++20·UDS/DoIP OTA까지 쌓아 올린 기록"
+authors = ["Park SeongHeum"]
+language = "ko"
+src = "src"
+
+[output.html]
+site-url = "https://golony6449.github.io/ecu-emulator/"
+git-repository-url = "https://github.com/golony6449/golony6449.github.io"
+edit-url-template = "https://github.com/golony6449/golony6449.github.io/edit/main/books/ecu-emulator/src/{path}"
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-js = ["mermaid-init.js"]
+
+[output.html.search]
+enable = true

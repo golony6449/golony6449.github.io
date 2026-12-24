@@ -15,6 +15,11 @@
 # 3부. 웹 개발자의 언어로 다시 읽기
 
 - [5장 웹 6년차가 SDV·IVI 용어와 아키텍처를 자기 언어로 번역한 기록](05-web-dev-translation.md)
+- [6장 글로만 읽다 막혔을 때 — 웹 콕핏 v2 실습과 실전 Q&A](06-cockpit-v2-hands-on-qa.md)
+
+# 4부. 책상 위 실물 하드웨어 (HIL)
+
+- [7장 PC 가상 차량을 책상 위 실물 보드로 — ESP32-S3 (Waveshare 4.3B) HIL 벤치 구축기](07-esp32-s3-hil-bench.md)
 
 ---
 
